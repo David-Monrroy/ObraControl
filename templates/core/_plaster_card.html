@@ -1,0 +1,17 @@
+{% load quantities %}
+<article class="card material-card plaster-material-card">
+  <div class="material-card-top"><div class="material-avatar"><svg><use href="#i-layers"/></svg></div><div><span class="mini-label">MATERIALES DEL PAÑETE</span><h3>Cemento y arena</h3></div><a class="subtle-link" href="{% url 'core:estimate_edit' line.estimate_id %}">Editar</a></div>
+  {% include 'core/_plaster_comparison.html' %}
+  <p class="inline-hint">Las cantidades estimadas incluyen el 5 % de desperdicio. Cada consumo se suma únicamente a su material. La diferencia final es utilizado menos estimado.</p>
+  {% if line.estimate.status != 'completed' %}<div class="material-actions"><a class="button button-secondary" href="{% url 'core:consumption_new' line.pk %}"><svg><use href="#i-plus"/></svg>Registrar consumo</a></div>{% else %}<p class="inline-hint">Reabre la actividad para modificar los consumos.</p>{% endif %}
+  {% if line.plaster_consumptions.all %}<div class="consumption-list"><div class="list-title">HISTORIAL DE CEMENTO Y ARENA</div>
+    {% for entry in line.plaster_consumptions.all %}<div class="consumption-row plaster-consumption-row">
+      <span class="consumption-date">{{ entry.date|date:'d M Y' }}</span><span class="consumption-note">{{ entry.notes|default:'Sin observación' }}</span>
+      <strong>Cemento: {{ entry.cement|result_quantity }} bultos<br>Arena: {{ entry.sand|result_quantity }} latas</strong>
+      {% if line.estimate.status != 'completed' %}<a href="{% url 'core:plaster_consumption_edit' entry.pk %}" aria-label="Editar consumo de cemento y arena">Editar</a>{% endif %}
+    </div>{% endfor %}</div>{% endif %}
+  {% if line.consumptions.all %}<details class="surface-measurement-details"><summary>Ver consumos anteriores registrados en m³</summary>
+    <p class="inline-hint">Se conservan como historial. No se suman a cemento ni arena porque fueron registrados en otra unidad.</p>
+    {% for entry in line.consumptions.all %}<p>{{ entry.date|date:'d M Y' }} · {{ entry.quantity|measure }} m³ · {{ entry.notes|default:'Sin observación' }}</p>{% endfor %}
+  </details>{% endif %}
+</article>

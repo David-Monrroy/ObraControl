@@ -1,0 +1,14 @@
+{% extends 'core/base.html' %}
+{% block title %}Obras y espacios{% endblock %}
+{% block content %}
+  <div class="page-heading"><div><div class="eyebrow">ORGANIZACIÓN</div><h1>Obras y espacios</h1><p>Todo comienza por ubicar dónde se ejecutará cada actividad.</p></div><a href="{% url 'core:project_new' %}" class="button button-primary"><svg><use href="#i-plus"/></svg>Nueva obra</a></div>
+  {% if projects %}
+    <div class="project-grid">{% for project in projects %}
+      <article class="project-card card">
+        <div class="project-card-top"><span class="project-card-icon"><svg><use href="#i-building"/></svg></span><div class="project-card-actions">{% include 'core/_delete_button.html' with delete_kind='obra' delete_pk=project.pk delete_label=project.name small=True icon_only=True %}<a href="{% url 'core:project_detail' project.pk %}" aria-label="Abrir {{ project.name }}"><svg class="card-arrow"><use href="#i-arrow"/></svg></a></div></div>
+        <a href="{% url 'core:project_detail' project.pk %}" class="project-card-main"><h2>{{ project.name }}</h2><p>{{ project.location|default:'Ubicación por definir' }}</p>
+        <div class="project-card-footer"><span><strong>{{ project.space_count }}</strong> espacio{{ project.space_count|pluralize }}</span><span><strong>{{ project.estimate_count }}</strong> {% if project.estimate_count == 1 %}estimación{% else %}estimaciones{% endif %}</span></div>
+      </a></article>
+    {% endfor %}</div>
+  {% else %}<div class="empty-state card"><div class="empty-icon"><svg><use href="#i-building"/></svg></div><h2>Tu primera obra empieza aquí</h2><p>Crea una obra y después agrega los espacios donde vas a trabajar.</p><a href="{% url 'core:project_new' %}" class="button button-primary"><svg><use href="#i-plus"/></svg>Crear obra</a></div>{% endif %}
+{% endblock %}

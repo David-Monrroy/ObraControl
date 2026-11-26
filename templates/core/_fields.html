@@ -1,0 +1,13 @@
+{% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+{% for field in form %}
+  {% if field.name == 'material' and form.is_material_assignment %}
+    {% include 'core/_automatic_material.html' with line_form=form %}
+  {% else %}
+  <div class="field field-{{ field.name }}{% if field.errors %} has-error{% endif %}">
+    <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span class="required"> *</span>{% endif %}</label>
+    {{ field }}
+    {% include 'core/_field_help.html' %}
+    {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+  </div>
+  {% endif %}
+{% endfor %}

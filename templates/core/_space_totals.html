@@ -1,0 +1,11 @@
+{% load quantities %}
+<div class="space-total-grid">
+{% for total in space.measurement_totals %}
+  <div class="space-total-line" data-surface-group="{{ total.surface_type }}" data-group-unit="{{ total.unit }}">
+    <div class="space-total-heading"><span class="space-total-label">{{ total.type_label }}</span><small class="space-total-count">{{ total.count }} superficie{{ total.count|pluralize }}</small></div>
+    <strong data-space-total data-surface-type="{{ total.surface_type }}" data-unit="{{ total.unit }}">{{ total.net|measure }} {{ total.unit }}</strong>
+    {% if total.unit == 'm²' %}<div class="space-total-breakdown"><small><span>Total</span> <b>{{ total.gross|measure }} m²</b></small><small><span>Descuentos</span> <b>{{ total.deducted|measure }} m²</b></small></div>{% endif %}
+  </div>
+{% empty %}<span class="muted">Sin mediciones disponibles</span>{% endfor %}
+{% if space.pending_surface_count %}<small class="pending-measurements">{{ space.pending_surface_count }} {% if space.pending_surface_count == 1 %}medición pendiente{% else %}mediciones pendientes{% endif %} de revisión. Total parcial.</small>{% endif %}
+</div>

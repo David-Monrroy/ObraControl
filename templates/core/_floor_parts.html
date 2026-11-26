@@ -1,0 +1,2 @@
+{% load quantities %}
+{% if parts %}<div class="inline-hint" data-floor-parts>{% for part in parts %}<span>Parte {{ forloop.counter }}: {{ part.width|measure }} m de ancho × {{ part.length|measure }} m de largo.</span>{% if not forloop.last %}<br>{% endif %}{% endfor %}</div>{% endif %}

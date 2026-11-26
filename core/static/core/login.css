@@ -1,0 +1,16 @@
+:root {color-scheme: light; font-family: "Segoe UI", Arial, sans-serif; color: #30261f; background: #f4f0e9;}
+* {box-sizing: border-box;}
+body {margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 24px; background: radial-gradient(ellipse at top left, #e9dac7, transparent 65%), #f4f0e9;}
+.login-card {width: min(100%, 460px); padding: 36px; background: #fffefa; border: 1px solid #e3dace; border-radius: 18px; box-shadow: 0 18px 60px #3d281214;}
+.brand-name {font-size: 1.65rem; font-weight: 750; color: #62432f;}
+.eyebrow {font-size: .75rem; letter-spacing: .1em; color: #706257; margin: 5px 0 32px;}
+h1 {font-size: 1.65rem; line-height: 1.2; margin: 0 0 12px; letter-spacing: -.035em;}
+.intro {font-size: 1rem; line-height: 1.6; color: #706257; margin-bottom: 26px;}
+label {display: block; font-size: .9rem; font-weight: 600; margin: 18px 0 8px;}
+input {width: 100%; min-height: 46px; border: 1px solid #cdbba8; border-radius: 8px; padding: 10px 12px; font: inherit; background: #fff; color: #30261f;}
+input:focus-visible, button:focus-visible {outline: 3px solid #cda779; outline-offset: 3px;}
+button {width: 100%; min-height: 46px; border: 0; border-radius: 8px; background: #785034; color: #fff; font: inherit; font-weight: 650; margin-top: 26px; cursor: pointer;}
+button:hover {background: #5b3b27;}
+.privacy-note {text-align: center; font-size: .8rem; color: #706257; margin: 24px 0 0;}
+.login-error {padding: 12px; border: 1px solid #dcafa3; border-radius: 8px; color: #8f3729; background: #fff1ec; font-size: .9rem; line-height: 1.5;}
+@media (max-width: 480px) {.login-card {padding: 26px 22px;} body {padding: 16px;}}

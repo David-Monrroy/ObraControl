@@ -1,0 +1,15 @@
+{% extends 'core/base.html' %}
+{% block title %}Preparar estimación{% endblock %}
+{% block content %}
+  {% if only_floors %}
+  <div class="page-heading"><div><div class="eyebrow">MEDICIÓN DE PISOS</div><h1>Consulta el área de tus pisos</h1><p>Los pisos se guardan con sus medidas y muestran sus m² directamente dentro del espacio.</p></div></div>
+  <section class="card form-card"><h2>El área ya está calculada</h2><p>Abre la obra y el espacio para consultar los m² de cada piso o editar sus medidas.</p><a class="button button-primary" href="{% url 'core:project_list' %}">Ir a obras y espacios</a></section>
+  {% else %}
+  <div class="page-heading"><div><div class="eyebrow">ANTES DE EMPEZAR</div><h1>Prepara tu primera estimación</h1><p>Necesitas un espacio, una actividad y un material para calcular.</p></div></div>
+  <div class="setup-grid">
+    <div class="setup-card card"><span class="step-number">01</span><h2>Obra, espacio y superficies</h2><p>Crea un espacio y agrega dentro sus superficies con medidas y descuentos.</p>{% if has_spaces %}<span class="setup-done"><svg><use href="#i-check"/></svg>Listo</span>{% else %}<a class="button button-secondary" href="{% url 'core:project_list' %}">Ir a obras</a>{% endif %}</div>
+    <div class="setup-card card"><span class="step-number">02</span><h2>Actividad</h2><p>Las actividades disponibles las configura el responsable de la aplicación.</p>{% if has_activities %}<span class="setup-done"><svg><use href="#i-check"/></svg>Listo</span>{% else %}<p>Solicita al responsable que configure las actividades necesarias.</p>{% endif %}</div>
+    <div class="setup-card card"><span class="step-number">03</span><h2>Material</h2><p>Los materiales disponibles los configura el responsable de la aplicación.</p>{% if has_materials %}<span class="setup-done"><svg><use href="#i-check"/></svg>Listo</span>{% else %}<p>Solicita al responsable que configure los materiales necesarios.</p>{% endif %}</div>
+  </div>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,8 @@
+{% load quantities %}
+<div class="table-wrap"><table data-plaster-comparison>
+  <thead><tr><th>Material</th><th>Estimado · 5 % incluido</th><th>Utilizado</th><th>Diferencia final</th></tr></thead>
+  <tbody>{% for row in line.comparison_rows %}<tr data-component="{{ row.component }}">
+    <td>{{ row.name }}</td><td>{{ row.estimated|material_quantity:row.unit }} {{ row.unit }}</td><td>{{ row.actual|material_quantity:row.unit }} {{ row.unit }}</td>
+    <td>{% if line.estimate.status == 'completed' %}{{ row.difference|difference_sign:row.unit }}{{ row.difference|material_quantity:row.unit }} {{ row.unit }}{% else %}Pendiente de cierre{% endif %}</td>
+  </tr>{% endfor %}</tbody>
+</table></div>

@@ -1,0 +1,7 @@
+<div class="field" data-generic-product-group>
+  <label for="assigned-material">Material asignado</label>
+  <input id="assigned-material" type="text" data-assigned-material readonly value="{% if line_form.automatic_material %}{{ line_form.automatic_material }}{% else %}Selecciona una actividad{% endif %}">
+  {{ line_form.material }}
+  <small class="help">{% if line_form.preserve_material %}Material del registro anterior. Su historial de consumo se conserva.{% else %}Asignado automáticamente según la actividad.{% endif %}</small>
+  {% for error in line_form.material.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+</div>

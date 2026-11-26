@@ -1,0 +1,14 @@
+{% extends 'core/base.html' %}
+{% block title %}Catálogo{% endblock %}
+{% block content %}
+  <div class="page-heading"><div><div class="eyebrow">CONFIGURACIÓN FLEXIBLE</div><h1>Catálogo</h1><p>Crea actividades y materiales propios para adaptar el aplicativo a cada obra.</p></div></div>
+  <div class="catalog-intro"><span class="intro-icon"><svg><use href="#i-layers"/></svg></span><div><strong>Actividades y materiales a tu medida.</strong><p>Las medidas se guardan en los espacios. Aquí defines el nombre y la unidad de cada actividad y material.</p></div></div>
+  <div class="catalog-grid">
+    <section class="card table-card"><div class="card-heading"><div><h2>Actividades</h2><p>Formas de medir el trabajo</p></div><a href="{% url 'core:activity_new' %}" class="button button-small button-secondary"><svg><use href="#i-plus"/></svg>Agregar</a></div>
+      {% if activities %}<div class="catalog-list">{% for activity in activities %}<div class="catalog-item"><span class="catalog-item-icon mint"><svg><use href="#i-ruler"/></svg></span><span class="catalog-item-content"><strong>{{ activity.name }}</strong><small>Unidad de obra: {{ activity.quantity_unit }}</small></span><a href="{% url 'core:activity_edit' activity.pk %}">Editar</a></div>{% endfor %}</div>{% else %}<div class="empty-inline slim"><p>Agrega la primera actividad para comenzar.</p></div>{% endif %}
+    </section>
+    <section class="card table-card"><div class="card-heading"><div><h2>Materiales</h2><p>Unidades para estimar y registrar consumo</p></div><a href="{% url 'core:material_new' %}" class="button button-small button-secondary"><svg><use href="#i-plus"/></svg>Agregar</a></div>
+      {% if materials %}<div class="catalog-list">{% for material in materials %}<div class="catalog-item"><span class="catalog-item-icon sand"><svg><use href="#i-layers"/></svg></span><span class="catalog-item-content"><strong>{{ material.name }}</strong><small>Unidad: {{ material.unit }}{% if material.notes %} · {{ material.notes }}{% endif %}</small></span><a href="{% url 'core:material_edit' material.pk %}">Editar</a></div>{% endfor %}</div>{% else %}<div class="empty-inline slim"><p>Agrega los materiales que necesitas controlar.</p></div>{% endif %}
+    </section>
+  </div>
+{% endblock %}

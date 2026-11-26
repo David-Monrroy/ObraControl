@@ -1,0 +1,12 @@
+<div class="deduction-row{% if deduction.DELETE.value %} deleted{% endif %}" data-deduction-row {% if deduction.DELETE.value %}hidden{% endif %}>
+  {% for hidden in deduction.hidden_fields %}{{ hidden }}{% for error in hidden.errors %}<small class="field-error">{{ error }}</small>{% endfor %}{% endfor %}
+  <div class="deduction-delete-field">{{ deduction.DELETE }}</div>
+  {% if deduction.non_field_errors %}<div class="form-errors">{{ deduction.non_field_errors }}</div>{% endif %}
+  <div class="deduction-fields">
+    {% include 'core/_field.html' with field=deduction.name %}
+    {% include 'core/_field.html' with field=deduction.width %}
+    {% include 'core/_field.html' with field=deduction.height %}
+    <div class="deduction-result"><span>Área calculada</span><strong data-deduction-area>—</strong></div>
+    <button type="button" class="remove-deduction" data-remove-deduction aria-label="Eliminar área a descontar">Eliminar</button>
+  </div>
+</div>

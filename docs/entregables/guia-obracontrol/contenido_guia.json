@@ -1,0 +1,182 @@
+[
+  {
+    "figure": 1,
+    "section": "Resumen",
+    "title": "Conocer el panel general",
+    "source_image": "WhatsApp Image 2026-11-03 at 8.50.31 AM.jpeg",
+    "caption": "Vista inicial de la pestaña Resumen.",
+    "description": "En Resumen se reúne la información general del aplicativo. Desde esta pantalla se accede a las obras, los espacios y las estimaciones. También aparecen los accesos Crear una obra y Nueva estimación para iniciar el trabajo.",
+    "note": "La captura corresponde al estado inicial, antes de registrar Casa David.",
+    "expected_page": 3
+  },
+  {
+    "figure": 2,
+    "section": "Resumen",
+    "title": "Consultar indicadores y actividad reciente",
+    "source_image": "WhatsApp Image 2026-11-03 at 8.50.31 AM (1).jpeg",
+    "caption": "Indicadores y registros recientes del panel general.",
+    "description": "Al desplazarse hacia abajo se observan una obra, un espacio, una estimación y cero materiales excedidos. La actividad reciente corresponde a Estuco de paredes, en Casa Angie, con estado Terminada. Esta obra sirve como antecedente del recorrido.",
+    "note": "",
+    "expected_page": 4
+  },
+  {
+    "figure": 3,
+    "section": "Obras y espacios",
+    "title": "Abrir el listado de obras",
+    "source_image": "WhatsApp Image 2026-11-03 at 8.59.39 AM.jpeg",
+    "caption": "Cambio a la pestaña Obras y espacios.",
+    "description": "En Obras y espacios se organiza el lugar donde se ejecutará el trabajo. La tarjeta Casa Angie muestra la obra existente y sus registros asociados. Para crear el caso nuevo, se utiliza el botón Nueva obra.",
+    "note": "",
+    "expected_page": 5
+  },
+  {
+    "figure": 4,
+    "section": "Obras y espacios",
+    "title": "Registrar una nueva obra",
+    "source_image": "WhatsApp Image 2026-11-03 at 8.59.39 AM (1).jpeg",
+    "caption": "Formulario de creación de la obra Casa David.",
+    "description": "Se escribe Casa David como nombre de la obra, La carolina, Conjunto el club como ubicación y Desarrollo de interiores como descripción. Al pulsar Guardar se crea el registro que contendrá los espacios y sus actividades.",
+    "note": "",
+    "expected_page": 6
+  },
+  {
+    "figure": 5,
+    "section": "Obras y espacios",
+    "title": "Entrar a la obra creada",
+    "source_image": "WhatsApp Image 2026-11-03 at 8.59.39 AM (2).jpeg",
+    "caption": "Detalle de Casa David, todavía sin espacios.",
+    "description": "La obra Casa David ya aparece registrada con su ubicación y descripción. El listado indica cero espacios porque aún no se ha agregado ninguno. El siguiente paso es pulsar Agregar espacio para identificar un lugar de trabajo dentro de la obra.",
+    "note": "",
+    "expected_page": 7
+  },
+  {
+    "figure": 6,
+    "section": "Obras y espacios",
+    "title": "Crear el espacio de trabajo",
+    "source_image": "WhatsApp Image 2026-11-03 at 8.59.39 AM (3).jpeg",
+    "caption": "Registro del espacio Habitación 1.",
+    "description": "Dentro de Casa David se crea el espacio Habitación 1 y se ubica en Segundo piso. Las notas permiten agregar información complementaria. En este formulario se identifica el espacio; las dimensiones se registran después en cada superficie.",
+    "note": "",
+    "expected_page": 8
+  },
+  {
+    "figure": 7,
+    "section": "Obras y espacios",
+    "title": "Abrir el espacio y agregar una superficie",
+    "source_image": "WhatsApp Image 2026-11-03 at 8.59.39 AM (4).jpeg",
+    "caption": "Habitación 1 antes de registrar sus superficies.",
+    "description": "El espacio ya está creado, pero todavía no tiene mediciones. El botón Agregar superficie permite incorporar paredes, pisos o cielos rasos con nombres propios. La cantidad final del espacio se calculará al guardar esas superficies.",
+    "note": "",
+    "expected_page": 9
+  },
+  {
+    "figure": 8,
+    "section": "Obras y espacios",
+    "title": "Identificar y medir la pared",
+    "source_image": "WhatsApp Image 2026-11-03 at 8.59.39 AM (5).jpeg",
+    "caption": "Registro de Pared 1 y sus dimensiones.",
+    "description": "Se asigna el nombre Pared 1, el tipo Pared y la medición Pared o superficie rectangular. El ancho de 5 m y el alto de 3 m producen 15 m². La vista previa ya incorpora el descuento de 2 m² que se detalla a continuación.",
+    "note": "",
+    "expected_page": 10
+  },
+  {
+    "figure": 9,
+    "section": "Obras y espacios",
+    "title": "Descontar el área de la puerta",
+    "source_image": "WhatsApp Image 2026-11-03 at 8.59.39 AM (6).jpeg",
+    "caption": "Descuento con nombre y medidas de la puerta.",
+    "description": "En Áreas a descontar se registra Puerta con 1 m de ancho y 2 m de alto. El sistema calcula 2 m² de descuento y los resta de los 15 m² de la pared. El área final es 13 m². Después se pulsa Guardar.",
+    "note": "El botón Agregar área a descontar permite registrar otras aberturas cuando existan.",
+    "expected_page": 11
+  },
+  {
+    "figure": 10,
+    "section": "Obras y espacios",
+    "title": "Revisar la medición guardada",
+    "source_image": "WhatsApp Image 2026-11-03 at 8.59.39 AM (7).jpeg",
+    "caption": "Cantidad final de Pared 1 y del espacio Habitación 1.",
+    "description": "La tarjeta de Pared 1 conserva 15 m² totales, 2 m² de descuentos y 13 m² finales. Como el espacio contiene una sola superficie, su cantidad final también es 13 m². Desde Estimar se continúa con la actividad sobre esta pared.",
+    "note": "",
+    "expected_page": 12
+  },
+  {
+    "figure": 11,
+    "section": "Estimaciones",
+    "title": "Consultar las actividades registradas",
+    "source_image": "WhatsApp Image 2026-11-03 at 9.06.05 AM.jpeg",
+    "caption": "Cambio a la pestaña Estimaciones.",
+    "description": "En Estimaciones se consultan las actividades, su obra, su espacio, la cantidad de trabajo y su estado. La captura aún muestra el registro anterior de Casa Angie, con 14,034 m². Para crear el cálculo de Casa David se utiliza Nueva estimación.",
+    "note": "Los 14,034 m² pertenecen a Casa Angie; el ejemplo nuevo utiliza 13 m².",
+    "expected_page": 13
+  },
+  {
+    "figure": 12,
+    "section": "Estimaciones",
+    "title": "Seleccionar el espacio, la pared y la actividad",
+    "source_image": "WhatsApp Image 2026-11-03 at 9.06.05 AM (1).jpeg",
+    "caption": "Selección de Casa David, Habitación 1 y Pared 1.",
+    "description": "Se elige Casa David · Habitación 1, se marca Pared 1 y se selecciona Estuco de paredes. La actividad se escoge después de la superficie y debe ser compatible con ella. La vista previa utiliza los 13 m² guardados y los parámetros del cálculo.",
+    "note": "",
+    "expected_page": 14
+  },
+  {
+    "figure": 13,
+    "section": "Estimaciones",
+    "title": "Reutilizar las medidas de la superficie",
+    "source_image": "WhatsApp Image 2026-11-03 at 9.06.05 AM (2).jpeg",
+    "caption": "Medición guardada y fórmula de Estuco de paredes.",
+    "description": "La estimación recupera automáticamente los 15 m² totales y los 2 m² descontados, para trabajar sobre 13 m². No es necesario escribir las medidas otra vez. La fórmula de esta actividad es área neta × capas × consumo por capa.",
+    "note": "",
+    "expected_page": 15
+  },
+  {
+    "figure": 14,
+    "section": "Estimaciones",
+    "title": "Ingresar los parámetros del estuco",
+    "source_image": "WhatsApp Image 2026-11-03 at 9.06.05 AM (3).jpeg",
+    "caption": "Material automático, parámetros y resultado individual.",
+    "description": "El producto Estuco aparece asignado automáticamente. Se ingresan 2 capas, un consumo de 1 kg/m² por capa y 25 kg por saco. La base es 26 kg; el 5 % adicional aporta 1,3 kg. El total es 27,3 kg, equivalente a 1,092 sacos.",
+    "note": "La cantidad de sacos conserva sus decimales; no se eleva a un número entero.",
+    "expected_page": 16
+  },
+  {
+    "figure": 15,
+    "section": "Estimaciones",
+    "title": "Revisar el total y guardar la estimación",
+    "source_image": "WhatsApp Image 2026-11-03 at 9.06.05 AM (4).jpeg",
+    "caption": "Total de la selección, observaciones y guardado.",
+    "description": "El total de la selección es 27,3 kg, con el 5 % incluido, y equivale a 1,092 sacos de 25 kg. Coincide con el resultado individual porque solo se seleccionó una pared. Se pueden añadir observaciones antes de pulsar Guardar estimación.",
+    "note": "",
+    "expected_page": 17
+  },
+  {
+    "figure": 16,
+    "section": "Estimaciones",
+    "title": "Consultar la estimación creada",
+    "source_image": "WhatsApp Image 2026-11-03 at 9.06.05 AM (5).jpeg",
+    "caption": "Detalle guardado de Estuco de paredes para Casa David.",
+    "description": "La estimación queda asociada a Casa David, Habitación 1 y Pared 1. El detalle muestra 13 m² de trabajo, un material y el estado Planeada. Desde esta pantalla se consulta el cálculo y, una vez completado el seguimiento, se puede marcar la actividad como terminada.",
+    "note": "",
+    "expected_page": 18
+  },
+  {
+    "figure": 17,
+    "section": "Estimaciones",
+    "title": "Comparar el consumo real con lo estimado",
+    "source_image": "WhatsApp Image 2026-11-03 at 9.06.05 AM (6).jpeg",
+    "caption": "Control del estuco y consumo registrado.",
+    "description": "En esta captura ya se observan 27 kg utilizados frente a 27,3 kg estimados. El historial registra el consumo y la diferencia final es −0,3 kg: se usaron 0,3 kg menos de lo previsto. La equivalencia estimada se mantiene en 1,092 sacos de 25 kg.",
+    "note": "Se muestra el resultado del seguimiento; no se incluyeron capturas intermedias del formulario de consumo ni del clic de cierre.",
+    "expected_page": 19
+  },
+  {
+    "figure": 18,
+    "section": "Reportes",
+    "title": "Consultar y comparar los resultados",
+    "source_image": "WhatsApp Image 2026-11-03 at 9.06.05 AM (7).jpeg",
+    "caption": "Cambio a la pestaña Reportes y comparación de las dos obras.",
+    "description": "En Reportes se comparan las cantidades estimadas, utilizadas y su diferencia final. La tabla muestra Casa Angie y Casa David como actividades terminadas. Los filtros permiten consultar una obra o un estado específico.",
+    "note": "Para Casa David: 27,3 kg estimados, 27 kg utilizados y una diferencia de −0,3 kg.",
+    "expected_page": 20
+  }
+]

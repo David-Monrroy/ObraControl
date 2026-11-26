@@ -1,0 +1,34 @@
+<section data-finishing-panel hidden>
+  <fieldset class="estimate-material-fields" data-finishing-fieldset disabled>
+    <div class="section-heading bordered"><span class="step-number">03</span><div><h2 data-finishing-title>Datos de la actividad</h2><p>Completa los datos del trabajo. El material se asigna automáticamente.</p></div></div>
+    <div class="finishing-rule"><strong data-finishing-formula hidden></strong><p data-finishing-note></p></div>
+    {{ finishing_form.details }}
+    <div data-finishing-walls></div>
+    <div class="form-grid two-col">
+      <div data-finish-group="material">
+        <div data-manual-product>{% include 'core/_field.html' with field=finishing_form.material %}</div>
+        <div class="field" data-automatic-product-group hidden>
+          <label for="automatic-product">Producto</label>
+          <input id="automatic-product" type="text" data-automatic-product readonly>
+          <small class="help" data-automatic-product-note>Asignado automáticamente según la actividad.</small>
+        </div>
+      </div>
+      <div data-finish-group="coats">{% include 'core/_field.html' with field=finishing_form.coats %}</div>
+      <div data-finish-group="rate">{% include 'core/_field.html' with field=finishing_form.rate %}</div>
+      <div data-finish-group="package_size">{% include 'core/_field.html' with field=finishing_form.package_size %}</div>
+      <div data-finish-group="variant">{% include 'core/_field.html' with field=finishing_form.variant %}</div>
+      <div data-finish-group="thickness">{% include 'core/_field.html' with field=finishing_form.thickness %}</div>
+      <div data-finish-group="yield_per_sack">{% include 'core/_field.html' with field=finishing_form.yield_per_sack %}</div>
+      <div data-finish-group="dosage" class="field">
+        <label for="fixed-dosage">Dosificación</label>
+        <input id="fixed-dosage" type="text" value="{{ finishing_form.dosage_label }}" data-fixed-dosage readonly>
+        <small class="help">Esta proporción viene configurada para la actividad y no necesitas seleccionarla.</small>
+        {{ finishing_form.dosage }}
+        {% for error in finishing_form.dosage.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+      </div>
+      <div data-finish-group="bucket_liters">{% include 'core/_field.html' with field=finishing_form.bucket_liters %}</div>
+    </div>
+  </fieldset>
+  <p class="inline-hint" data-finishing-additional>El <strong>5 % adicional</strong> se calcula automáticamente. Las cantidades de presentaciones, sacos y piezas se muestran con decimales, sin redondearlas a enteros. Si la división es periódica, se muestra su fracción exacta.</p>
+  <div class="finishing-results" data-finishing-results aria-live="polite"></div>
+</section>

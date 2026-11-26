@@ -1,0 +1,12 @@
+{
+  "account_email": "sistemas.lavaservi@gmail.com",
+  "workspace_id": "7c32922c-dae3-4519-98ba-6cfdb8cebdd8",
+  "project_id": "48ca960f-9978-4ef2-b84f-75ca8e7f7184",
+  "service_id": "b0a0b3f8-3a1d-497b-a822-bfb9a62e3c94",
+  "environment_id": "baaf1dde-38a6-426d-ab72-7a9f8158bafe",
+  "volume_id": "8e7829f6-1b4f-4dcf-9ad9-d28b637316bf",
+  "url": "https://obracontrol-production-b2447801.up.railway.app",
+  "volume_mount": "/data",
+  "database": "/data/db.sqlite3",
+  "healthcheck": "/salud/"
+}

@@ -1,0 +1,6 @@
+{% extends 'core/base.html' %}
+{% block title %}Eliminar {{ kind }}{% endblock %}
+{% block content %}
+  <div class="page-heading compact"><div><div class="eyebrow">CONFIRMACIÓN</div><h1>Eliminar {{ kind }}</h1><p>Revisa este cambio antes de continuar.</p></div></div>
+  <div class="delete-card delete-fallback card"><div class="delete-dialog-icon" aria-hidden="true"><svg><use href="#i-trash"/></svg></div><h2>{{ delete_title }}</h2><p class="delete-dialog-name"><strong>{{ record_name }}</strong></p><p>{{ description }}</p>{% if impact %}<ul class="delete-impact" aria-label="Registros que se eliminarán">{% for item in impact %}<li><span>{{ item.label }}</span><strong>{{ item.count }}</strong></li>{% endfor %}</ul>{% endif %}<p>Esta acción es permanente y no se puede deshacer.</p>{% if confirmation_error %}<div class="form-errors" role="alert">{{ confirmation_error }}</div>{% endif %}<form method="post">{% csrf_token %}<input type="hidden" name="confirm_delete" value="yes"><div class="form-actions"><a href="{{ cancel_url }}" class="button button-secondary">Cancelar</a><button type="submit" class="button button-danger"><svg aria-hidden="true"><use href="#i-trash"/></svg>Sí, eliminar</button></div></form></div>
+{% endblock %}

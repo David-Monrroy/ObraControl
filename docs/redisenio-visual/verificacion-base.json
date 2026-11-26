@@ -1,0 +1,28 @@
+{
+  "functional_files": {
+    "core/models.py": "f44e66c00f812ce250e8226bc4ba487f10a86cb0dfb0120b016d7c3071a12363",
+    "core/forms.py": "2bfc50e09d06e011255dc00d86bfad853dffbb3f2dabf8bee6a0e30779893bd8",
+    "core/finishing_forms.py": "4d24c66faf37d52a5853cbae53aa9df69223671d1773990895dae093826c8088",
+    "core/finishing.py": "dc81a5c5ce76990646f404ec56bdf606dc49b3664ff3a290bd1da6858bd692ba",
+    "core/services.py": "45d6e3acf34acc72e2978e1726d5af1c2e0d35e608190d12e2592bba4000b297",
+    "core/views.py": "ca11e188a0b689f5d5fbb41addbff93b92274ccd34ac70ced8090029da6b95ac",
+    "core/space_views.py": "938ddd28516eaf1d24ee911c1615f0dc389031081a9b6dbce34859638d835789",
+    "core/urls.py": "330954ab4837cd9ae6aa703e5926512cc86294fa0f47468522d68c51b2f9a85e",
+    "core/static/core/app.js": "a9aa1bd16c7d60482650f5e1df056246df959e7b7de28134bbfd58838dc31a0a",
+    "core/static/core/measurements.js": "6bef2292c748b24d264db4373e5e9463450f4c80dcf0ede6a533e4d09e57677a",
+    "core/static/core/estimations.js": "f533718a8b2031b30b198e121c0b4cb8f978d72086c6a8f2957d19efe0c9575e",
+    "core/static/core/delete.js": "e8b0e9e7778077b05e70492b0ad085331a86111cb1b4a78699c983ecb73bb57f"
+  },
+  "database": {
+    "core_activity": "429e0e06acd2945e1f101ce7298478bd3b63a2e8fb97b21c5711e1db44aae3de",
+    "core_consumption": "7592db51678e5f029d1f8ac91c903ba355484125eb260a3f6b55824861f3e55e",
+    "core_estimate": "0874a1cf0220db0e7ecc51e7f18077067530793577fbca8766f79f9b0d5cf24f",
+    "core_estimatematerial": "bb0efc7a735fde35ae0def97d442c808ae01cb285841f88c96d008f44f20e9c7",
+    "core_material": "7d14a58ef392932f4fa4feaf77acbb7159b3f758361b1259ec088111812d11a1",
+    "core_plasterconsumption": "2cddd12663fa4a24578a943327ae8a67654278c63a99a0eab2677bd37fdeec48",
+    "core_project": "9f32f145ccdb64f3d8d0c4cb03a92f16b9a8c3212ca741b085340e71aefb466a",
+    "core_space": "9d96c086bd5a6611c2250af05b2871e001425a22ee72266a6142e937227d4366",
+    "core_surface": "3c99419798c7d417fe38f24df0a0d140d93ab44c67d326a0fb081cb54d419043",
+    "core_surfacededuction": "38860315b3dcbe84fb7bae2321bcedfe55855e805de61c9e08b2c146a50f51f1"
+  }
+}

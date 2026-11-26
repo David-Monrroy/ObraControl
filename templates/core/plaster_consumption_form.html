@@ -1,0 +1,19 @@
+{% extends 'core/base.html' %}
+{% load quantities %}
+{% block title %}{% if consumption %}Editar consumo{% else %}Registrar consumo{% endif %} de pañete{% endblock %}
+{% block content %}
+  <div class="breadcrumbs"><a href="{% url 'core:estimate_detail' line.estimate_id %}">{{ line.estimate.activity.name }}</a><svg><use href="#i-chevron"/></svg><span>Consumo de cemento y arena</span></div>
+  <div class="page-heading compact"><div><div class="eyebrow">{{ line.estimate.space.name }} / {{ line.estimate.surface.name }}</div><h1>{% if consumption %}Editar consumo{% else %}Registrar consumo{% endif %}</h1><p>Ingresa los bultos de cemento y las latas de arena utilizados. Si solo utilizaste uno, escribe 0 en el otro.</p></div></div>
+  <div class="form-layout">
+    <form method="post" class="card form-card" data-plaster-consumption-form>{% csrf_token %}
+      <div class="section-heading"><span class="step-number">01</span><div><h2>Uso de los materiales</h2><p>Registra cada material en su propia unidad.</p></div></div>
+      <div class="form-grid two-col">{% include 'core/_fields.html' %}</div>
+      <div class="form-actions"><a href="{% url 'core:estimate_detail' line.estimate_id %}" class="button button-ghost">Cancelar</a><button type="submit" class="button button-primary">Guardar consumo <svg><use href="#i-arrow"/></svg></button></div>
+    </form>
+    <aside class="preview-card"><span class="preview-kicker">REFERENCIA · 5 % INCLUIDO</span><h3>Cemento y arena</h3>
+      {% for row in line.comparison_rows %}<div class="preview-rule"></div><h4>{{ row.name }} ({{ row.unit }})</h4><div class="preview-line"><span>Estimado</span><strong>{{ row.estimated|material_quantity:row.unit }}</strong></div><div class="preview-line"><span>Utilizado hasta ahora</span><strong>{{ row.actual|material_quantity:row.unit }}</strong></div>{% endfor %}
+      <p>Las entregas se acumulan por material. La comparación final aparece al marcar la actividad como terminada.</p>
+    </aside>
+  </div>
+  {% if consumption %}<div class="danger-link-row"><a href="{% url 'core:delete' 'consumo-panete' consumption.pk %}">Eliminar este consumo</a></div>{% endif %}
+{% endblock %}

@@ -1,0 +1,2 @@
+{% load quantities %}
+{% if equivalents %}<div class="paint-equivalents" data-paint-equivalents><small>Equivalencias de pintura · 5 % incluido</small><small>{{ equivalents.gallons|result_quantity }} galones</small><small>{{ equivalents.buckets|result_quantity }} cuñetes</small><small class="paint-conversion-note">1 galón = 3,785 L · 1 cuñete = 18,925 L</small></div>{% endif %}

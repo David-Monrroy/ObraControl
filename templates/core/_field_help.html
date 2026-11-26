@@ -1,0 +1,23 @@
+{% if field.help_text %}<small class="help">{{ field.help_text }}</small>
+{% elif field.name == 'space' %}<small class="help">Elige el espacio donde vas a realizar el trabajo.</small>
+{% elif field.name == 'activity' %}<small class="help">Selecciona el trabajo que vas a realizar en la superficie marcada.</small>
+{% elif field.name == 'rate_mode' %}<small class="help">Elige cómo indica el fabricante el rendimiento del material.</small>
+{% elif field.name == 'rate' %}<small class="help">Ingresa el rendimiento o consumo de la ficha técnica, en la unidad del título.</small>
+{% elif field.name == 'coats' %}<small class="help">Escribe cuántas capas o manos vas a aplicar.</small>
+{% elif field.name == 'waste_percent' %}<small class="help">Indica el porcentaje adicional que deseas contemplar.</small>
+{% elif field.name == 'package_size' %}<small class="help">Indica el contenido de cada saco o la longitud de cada pieza, según el título.</small>
+{% elif field.name == 'thickness' %}<small class="help">Escribe el espesor que vas a aplicar en metros; por ejemplo, 0,015 para 1,5 cm.</small>
+{% elif field.name == 'variant' %}<small class="help">Anota la referencia o el tipo de zócalo que vas a instalar.</small>
+{% elif field.name == 'notes' %}<small class="help">Agrega una aclaración sobre el trabajo o deja este campo vacío.</small>
+{% elif field.name == 'quantity' %}<small class="help">Registra la cantidad realmente utilizada, en la unidad indicada.</small>
+{% elif field.name == 'cement' %}<small class="help">Ingresa los bultos utilizados. Puedes incluir decimales; escribe 0 si no utilizaste cemento.</small>
+{% elif field.name == 'sand' %}<small class="help">Ingresa las latas utilizadas. Puedes incluir decimales; escribe 0 si no utilizaste arena.</small>
+{% elif field.name == 'date' %}<small class="help">Selecciona la fecha en que se utilizó el material.</small>
+{% elif field.name == 'name' %}<small class="help">Escribe un nombre que te permita reconocer este registro.</small>
+{% elif field.name == 'surface_type' %}<small class="help">Elige pared, piso o cielo raso para identificar la superficie.</small>
+{% elif field.name == 'measurement_method' %}<small class="help">Elige la forma de registrar las medidas de esta superficie.</small>
+{% elif field.name == 'width' or field.name == 'height' or field.name == 'length' or field.name == 'width_second' or field.name == 'length_second' %}<small class="help">Ingresa esta medida en metros. Puedes usar decimales.</small>
+{% elif field.name == 'direct_quantity' %}<small class="help">Escribe la cantidad que ya mediste y revisa su unidad.</small>
+{% elif field.name == 'quantity_unit' %}<small class="help">Indica la unidad correspondiente a la cantidad registrada.</small>
+{% elif field.name == 'floor_layout' %}<small class="help">Elige una parte rectangular o divide el piso en dos partes.</small>
+{% endif %}

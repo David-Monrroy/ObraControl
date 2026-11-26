@@ -1,0 +1,9 @@
+<dialog id="delete-dialog" class="delete-dialog" aria-labelledby="delete-dialog-title" aria-describedby="delete-dialog-description delete-dialog-warning">
+  <div class="delete-dialog-header"><span class="delete-dialog-icon" aria-hidden="true"><svg><use href="#i-trash"/></svg></span><button type="button" class="delete-dialog-close" data-delete-cancel aria-label="Cerrar confirmación"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <h2 id="delete-dialog-title">¿Seguro que quieres eliminar este registro?</h2>
+  <p class="delete-dialog-name" data-delete-name></p>
+  <p id="delete-dialog-description" data-delete-description></p>
+  <ul class="delete-impact" data-delete-impact aria-label="Registros que se eliminarán"></ul>
+  <p id="delete-dialog-warning" class="delete-dialog-warning">Esta acción es permanente y no se puede deshacer.</p>
+  <form method="post" data-delete-form>{% csrf_token %}<input type="hidden" name="confirm_delete" value="yes"><div class="delete-dialog-actions"><button type="button" class="button button-secondary" data-delete-cancel autofocus>Cancelar</button><button type="submit" class="button button-danger"><svg aria-hidden="true"><use href="#i-trash"/></svg>Sí, eliminar</button></div></form>
+</dialog>

@@ -1,0 +1,135 @@
+{
+  "pages": 21,
+  "figures": 18,
+  "word_original_image_streams": 18,
+  "pdf_original_image_streams": 18,
+  "checks": [
+    {
+      "page": 3,
+      "figure": 1,
+      "section": "Resumen",
+      "image": "imagenes_originales\\Proceso del aplicativo Angie\\WhatsApp Image 2026-11-03 at 8.50.31 AM.jpeg",
+      "original_bytes_preserved": true
+    },
+    {
+      "page": 4,
+      "figure": 2,
+      "section": "Resumen",
+      "image": "imagenes_originales\\Proceso del aplicativo Angie\\WhatsApp Image 2026-11-03 at 8.50.31 AM (1).jpeg",
+      "original_bytes_preserved": true
+    },
+    {
+      "page": 5,
+      "figure": 3,
+      "section": "Obras y espacios",
+      "image": "imagenes_originales\\Proceso del aplicativo Angie\\WhatsApp Image 2026-11-03 at 8.59.39 AM.jpeg",
+      "original_bytes_preserved": true
+    },
+    {
+      "page": 6,
+      "figure": 4,
+      "section": "Obras y espacios",
+      "image": "imagenes_originales\\Proceso del aplicativo Angie\\WhatsApp Image 2026-11-03 at 8.59.39 AM (1).jpeg",
+      "original_bytes_preserved": true
+    },
+    {
+      "page": 7,
+      "figure": 5,
+      "section": "Obras y espacios",
+      "image": "imagenes_originales\\Proceso del aplicativo Angie\\WhatsApp Image 2026-11-03 at 8.59.39 AM (2).jpeg",
+      "original_bytes_preserved": true
+    },
+    {
+      "page": 8,
+      "figure": 6,
+      "section": "Obras y espacios",
+      "image": "imagenes_originales\\Proceso del aplicativo Angie\\WhatsApp Image 2026-11-03 at 8.59.39 AM (3).jpeg",
+      "original_bytes_preserved": true
+    },
+    {
+      "page": 9,
+      "figure": 7,
+      "section": "Obras y espacios",
+      "image": "imagenes_originales\\Proceso del aplicativo Angie\\WhatsApp Image 2026-11-03 at 8.59.39 AM (4).jpeg",
+      "original_bytes_preserved": true
+    },
+    {
+      "page": 10,
+      "figure": 8,
+      "section": "Obras y espacios",
+      "image": "imagenes_originales\\Proceso del aplicativo Angie\\WhatsApp Image 2026-11-03 at 8.59.39 AM (5).jpeg",
+      "original_bytes_preserved": true
+    },
+    {
+      "page": 11,
+      "figure": 9,
+      "section": "Obras y espacios",
+      "image": "imagenes_originales\\Proceso del aplicativo Angie\\WhatsApp Image 2026-11-03 at 8.59.39 AM (6).jpeg",
+      "original_bytes_preserved": true
+    },
+    {
+      "page": 12,
+      "figure": 10,
+      "section": "Obras y espacios",
+      "image": "imagenes_originales\\Proceso del aplicativo Angie\\WhatsApp Image 2026-11-03 at 8.59.39 AM (7).jpeg",
+      "original_bytes_preserved": true
+    },
+    {
+      "page": 13,
+      "figure": 11,
+      "section": "Estimaciones",
+      "image": "imagenes_originales\\Proceso del aplicativo Angie\\WhatsApp Image 2026-11-03 at 9.06.05 AM.jpeg",
+      "original_bytes_preserved": true
+    },
+    {
+      "page": 14,
+      "figure": 12,
+      "section": "Estimaciones",
+      "image": "imagenes_originales\\Proceso del aplicativo Angie\\WhatsApp Image 2026-11-03 at 9.06.05 AM (1).jpeg",
+      "original_bytes_preserved": true
+    },
+    {
+      "page": 15,
+      "figure": 13,
+      "section": "Estimaciones",
+      "image": "imagenes_originales\\Proceso del aplicativo Angie\\WhatsApp Image 2026-11-03 at 9.06.05 AM (2).jpeg",
+      "original_bytes_preserved": true
+    },
+    {
+      "page": 16,
+      "figure": 14,
+      "section": "Estimaciones",
+      "image": "imagenes_originales\\Proceso del aplicativo Angie\\WhatsApp Image 2026-11-03 at 9.06.05 AM (3).jpeg",
+      "original_bytes_preserved": true
+    },
+    {
+      "page": 17,
+      "figure": 15,
+      "section": "Estimaciones",
+      "image": "imagenes_originales\\Proceso del aplicativo Angie\\WhatsApp Image 2026-11-03 at 9.06.05 AM (4).jpeg",
+      "original_bytes_preserved": true
+    },
+    {
+      "page": 18,
+      "figure": 16,
+      "section": "Estimaciones",
+      "image": "imagenes_originales\\Proceso del aplicativo Angie\\WhatsApp Image 2026-11-03 at 9.06.05 AM (5).jpeg",
+      "original_bytes_preserved": true
+    },
+    {
+      "page": 19,
+      "figure": 17,
+      "section": "Estimaciones",
+      "image": "imagenes_originales\\Proceso del aplicativo Angie\\WhatsApp Image 2026-11-03 at 9.06.05 AM (6).jpeg",
+      "original_bytes_preserved": true
+    },
+    {
+      "page": 20,
+      "figure": 18,
+      "section": "Reportes",
+      "image": "imagenes_originales\\Proceso del aplicativo Angie\\WhatsApp Image 2026-11-03 at 9.06.05 AM (7).jpeg",
+      "original_bytes_preserved": true
+    }
+  ],
+  "image_layout": "Complete images, original dimensions and bytes, proportional placement, no clipping."
+}

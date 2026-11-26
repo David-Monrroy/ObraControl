@@ -1,0 +1,71 @@
+{% extends 'core/base.html' %}
+{% load quantities %}
+{% block title %}{% if estimate %}Editar estimación{% else %}Nueva estimación{% endif %}{% endblock %}
+{% block content %}
+  <div class="breadcrumbs"><a href="{% url 'core:estimate_list' %}">Estimaciones</a><svg><use href="#i-chevron"/></svg><span>{% if estimate %}Editar{% else %}Nueva{% endif %}</span></div>
+  <div class="page-heading compact"><div><div class="eyebrow">CÁLCULO DE MATERIALES</div><h1>{% if estimate %}Editar estimación{% else %}Nueva estimación{% endif %}</h1><p>Selecciona el espacio y define los materiales. Las medidas ya están guardadas en Obras y espacios.</p></div></div>
+  {% if estimate and not estimate.follows_space and not estimate.is_finishing %}<div class="note-banner">Esta estimación conserva un cálculo anterior de {{ estimate.measured_quantity|measure }} {{ estimate.quantity_unit }}.{% if estimate.status != 'completed' %} Al guardar se utilizará la cantidad actual de la superficie.{% endif %}</div>{% endif %}
+  <div class="form-layout estimate-layout">
+    <form method="post" class="card form-card estimate-form" data-estimate-form>
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+      {% if line_form and line_form.non_field_errors %}<div class="form-errors">{{ line_form.non_field_errors }}</div>{% endif %}
+      {% if finishing_form.errors %}<div class="form-errors">{{ finishing_form.errors }}</div>{% endif %}
+      <div class="section-heading"><span class="step-number">01</span><div><h2>Elige dónde vas a trabajar</h2><p>Primero selecciona el espacio y una superficie.</p></div></div>
+      <div class="form-grid">
+        {% include 'core/_field.html' with field=form.space %}
+      </div>
+
+      <div class="surface-picker">
+        <div class="surface-picker-heading"><div><h2>Selecciona una superficie</h2><p>Solo puedes marcar una por estimación. Desmárcala para elegir otra.</p></div><div class="surface-picker-actions"><button type="button" class="text-link" data-clear-surfaces>Limpiar</button></div></div>
+        {% for error in form.surfaces.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+        <div class="surface-checkboxes">{% for checkbox in form.surfaces %}<label class="surface-choice" data-surface-choice>{{ checkbox.tag }}<span><strong data-choice-name>{{ checkbox.choice_label }}</strong><small data-choice-quantity></small></span></label>{% endfor %}</div>
+        <p class="inline-hint" data-picker-message>Selecciona un espacio para ver sus superficies.</p>
+      </div>
+      <div class="section-heading bordered" id="estimate-activity"><span class="step-number">02</span><div><h2>Selecciona la actividad</h2><p>Solo aparecerán las actividades que correspondan al tipo y unidad de la superficie seleccionada.</p></div></div>
+      <div class="form-grid">{% include 'core/_field.html' with field=form.activity %}</div>
+      <p class="inline-hint" data-activity-message role="status">Primero selecciona una superficie.</p>
+
+      <div class="saved-measurement" data-saved-measurement>
+        <span class="mini-label">MEDICIÓN DE LA SUPERFICIE SELECCIONADA</span>
+        <div class="saved-measurement-values"><div><span>Total</span><strong data-estimate-gross>—</strong></div><div><span>Descuentos</span><strong data-estimate-deducted>—</strong></div><div><span>Cantidad final</span><strong data-estimate-net>—</strong></div></div>
+        <a class="text-link" data-edit-space href="{% url 'core:project_list' %}">Abrir espacio y sus medidas <svg><use href="#i-arrow"/></svg></a>
+        <p class="inline-hint" data-estimate-measurement-message>Selecciona un espacio para ver su medición.</p>
+        <div class="individual-preview"><h3>Cálculo por superficie</h3><div data-individual-preview></div></div>
+      </div>
+
+      {% if line_form %}
+      <fieldset class="estimate-material-fields" data-material-fields disabled>
+      <div class="section-heading bordered"><span class="step-number">03</span><div><h2>Calcula el material de la actividad</h2><p>El material se asigna automáticamente. Los parámetros se aplican a la superficie seleccionada.</p></div></div>
+      <div class="form-grid two-col">
+        {% include 'core/_automatic_material.html' %}
+        {% include 'core/_field.html' with field=line_form.rate_mode %}
+        {% include 'core/_field.html' with field=line_form.rate %}
+        {% include 'core/_field.html' with field=line_form.coats %}
+        {% include 'core/_field.html' with field=line_form.waste_percent %}
+      </div>
+      <div class="inline-hint">Ejemplo: si 1 litro cubre 10 m² por mano, elige “Rendimiento” y escribe 10. Si necesitas 2 kg por m², elige “Consumo” y escribe 2.</div>
+      </fieldset>
+      {% endif %}
+      {% include 'core/_finishing_form.html' %}
+      <div class="section-heading bordered"><span class="step-number">{% if line_form or estimate.is_finishing %}04{% else %}03{% endif %}</span><div><h2>Observaciones</h2><p>Agrega cualquier condición que pueda influir en el cálculo.</p></div></div>
+      <div class="form-grid">{% include 'core/_field.html' with field=form.notes %}</div>
+      <div class="form-actions"><a href="{% if estimate %}{% url 'core:estimate_detail' estimate.pk %}{% else %}{% url 'core:estimate_list' %}{% endif %}" class="button button-ghost">Cancelar</a><button type="submit" class="button button-primary">Guardar estimación <svg><use href="#i-arrow"/></svg></button></div>
+    </form>
+
+    <aside class="preview-column">
+      <div class="preview-card"><span class="preview-kicker">VISTA PREVIA</span><h3>Tu cálculo</h3><div class="preview-line"><span>Cantidad de obra</span><strong id="preview-quantity">—</strong></div>{% if line_form or estimate.is_finishing %}<div class="preview-line"><span>Material estimado</span><strong id="preview-material">—</strong></div>{% endif %}<div class="preview-rule"></div><p id="preview-formula">Selecciona un espacio y una actividad para calcular.</p></div>
+      <div class="help-panel small"><div class="help-icon"><svg><use href="#i-ruler"/></svg></div><h3>Individual y total</h3><p>Las medidas incluyen los descuentos de la superficie. Esta estimación tendrá sus propios consumos; el espacio mostrará la suma de materiales de todas sus estimaciones.</p></div>
+    </aside>
+  </div>
+  <div class="mobile-preview" aria-live="polite"><span><small>CANTIDAD DE OBRA</small><strong id="mobile-preview-quantity">—</strong></span>{% if line_form or estimate.is_finishing %}<span><small>MATERIAL</small><strong id="mobile-preview-material">—</strong></span>{% endif %}</div>
+  {{ surfaces_data|json_script:'surfaces-data' }}
+  {{ activities_data|json_script:'activities-data' }}
+  {{ materials_data|json_script:'materials-data' }}
+  {{ saved_measurement|json_script:'saved-measurement-data' }}
+  {{ finishing_rules|json_script:'finishing-rules-data' }}
+  {{ finishing_materials|json_script:'finishing-materials-data' }}
+  {{ existing_kind|json_script:'existing-kind-data' }}
+  {{ estimate_state|json_script:'estimate-state-data' }}
+  {{ finishing_kind|json_script:'finishing-kind-data' }}
+{% endblock %}

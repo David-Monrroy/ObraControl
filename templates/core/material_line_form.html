@@ -1,0 +1,8 @@
+{% extends 'core/base.html' %}
+{% load quantities %}
+{% block title %}{% if line %}Editar material estimado{% else %}Agregar material{% endif %}{% endblock %}
+{% block content %}
+  <div class="breadcrumbs"><a href="{% url 'core:estimate_detail' estimate.pk %}">{{ estimate.activity.name }}</a><svg><use href="#i-chevron"/></svg><span>Material</span></div>
+  <div class="page-heading compact"><div><div class="eyebrow">{{ estimate.space.name }} / {{ estimate.surface.name }} · {{ estimate.measured_quantity|measure }} {{ estimate.quantity_unit }}</div><h1>{% if line %}Editar material{% else %}Agregar material{% endif %}</h1><p>Indica cuánto rinde o cuánto se consume por unidad de obra.</p></div></div>
+  <div class="form-layout"><form method="post" class="card form-card">{% csrf_token %}<div class="section-heading"><span class="step-number">01</span><div><h2>Rendimiento del material</h2><p>La cantidad estimada se calculará con estos datos.</p></div></div><div class="form-grid two-col">{% include 'core/_fields.html' %}</div><div class="inline-hint">Ejemplo: si 1 litro cubre 10 m², usa “Rendimiento” con valor 10. Si usas 2 kg por m², usa “Consumo” con valor 2.</div><div class="form-actions"><a href="{% url 'core:estimate_detail' estimate.pk %}" class="button button-ghost">Cancelar</a><button type="submit" class="button button-primary">Guardar material <svg><use href="#i-arrow"/></svg></button></div></form><aside class="help-panel"><div class="help-icon"><svg><use href="#i-layers"/></svg></div><h3>Datos que puedes ajustar</h3><p>El número de aplicaciones y el porcentaje adicional se incluyen en el cálculo del material estimado.</p></aside></div>
+{% endblock %}

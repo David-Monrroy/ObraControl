@@ -1,0 +1,1 @@
+<a href="{% url 'core:delete' delete_kind delete_pk %}" class="button button-delete{% if small %} button-small{% endif %}" data-delete-confirm aria-label="Eliminar {{ delete_label }}" title="Eliminar {{ delete_label }}"><svg aria-hidden="true"><use href="#i-trash"/></svg>{% if not icon_only %}{{ delete_text|default:'Eliminar' }}{% endif %}</a>

@@ -1,0 +1,71 @@
+{% load static assets %}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#34261f">
+  <title>{% block title %}ObraControl{% endblock %} · ObraControl</title>
+  <link rel="icon" href="{% static 'core/favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% versioned_static 'core/app.css' %}">
+  <link rel="stylesheet" href="{% versioned_static 'core/measurements.css' %}">
+  <link rel="stylesheet" href="{% versioned_static 'core/delete.css' %}">
+  <link rel="stylesheet" href="{% versioned_static 'core/wood.css' %}">
+  <script src="{% versioned_static 'core/app.js' %}" defer></script>
+  <script src="{% versioned_static 'core/measurements.js' %}" defer></script>
+  <script src="{% versioned_static 'core/finishing.js' %}" defer></script>
+  <script src="{% versioned_static 'core/estimations.js' %}" defer></script>
+  <script src="{% versioned_static 'core/delete.js' %}" defer></script>
+</head>
+<body>
+  <svg class="icon-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5l7-2v18M12 7h7v14M8 8h1M8 12h1M8 16h1M15 11h1M15 15h1"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6M9 10h6M9 14h6M9 18h4"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><path d="m3 17 14-14 4 4L7 21l-4-4ZM8 12l2 2m2-6 2 2m2-6 2 2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 17v3h16v-3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V4h6v2M5 6l1 14h12l1-14M10 10v6M14 10v6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="{% url 'core:dashboard' %}" aria-label="ObraControl, inicio">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span><strong>ObraControl</strong><small>GESTIÓN DE MATERIALES</small></span>
+      </a>
+      <div class="sidebar-label">ESPACIO DE TRABAJO</div>
+      <nav class="sidebar-nav" aria-label="Navegación principal">
+        <a href="{% url 'core:dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"><svg><use href="#i-grid"/></svg>Resumen</a>
+        <a href="{% url 'core:project_list' %}" class="{% if request.resolver_match.url_name == 'project_list' or request.resolver_match.url_name == 'project_detail' or request.resolver_match.url_name == 'project_new' or request.resolver_match.url_name == 'project_edit' or request.resolver_match.url_name == 'space_new' or request.resolver_match.url_name == 'space_edit' or request.resolver_match.url_name == 'space_detail' or 'surface' in request.resolver_match.url_name %}active{% endif %}"><svg><use href="#i-building"/></svg>Obras y espacios</a>
+        <a href="{% url 'core:estimate_list' %}" class="{% if 'estimate' in request.resolver_match.url_name or 'consumption' in request.resolver_match.url_name %}active{% endif %}"><svg><use href="#i-clipboard"/></svg>Estimaciones</a>
+        <a href="{% url 'core:report' %}" class="{% if 'report' in request.resolver_match.url_name %}active{% endif %}"><svg><use href="#i-chart"/></svg>Reportes</a>
+      </nav>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <button class="menu-toggle" type="button" data-menu-toggle aria-label="Abrir menú" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+        <div class="topbar-context">Control de cantidades y materiales</div>
+        <div class="topbar-right"><span class="topbar-date">{% now "d M Y" %}</span>{% if hosted_workspace and user.is_authenticated %}<form action="{% url 'logout' %}" method="post">{% csrf_token %}<button type="submit" class="button button-secondary button-small">Cerrar sesión</button></form>{% endif %}<span class="avatar" aria-hidden="true">OC</span></div>
+      </header>
+      <main class="content">
+        {% if messages %}
+          <div class="messages" role="status">
+            {% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}
+          </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+  {% include 'core/_delete_dialog.html' %}
+</body>
+</html>

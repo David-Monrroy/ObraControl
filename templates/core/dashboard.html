@@ -1,0 +1,42 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %}Resumen{% endblock %}
+{% block content %}
+  <div class="page-heading">
+    <div><div class="eyebrow">PANEL GENERAL</div><h1>Tu obra, en orden.</h1><p>Organiza espacios, calcula materiales y sigue lo que realmente se utiliza.</p></div>
+    <a href="{% url 'core:estimate_new' %}" class="button button-primary"><svg><use href="#i-plus"/></svg>Nueva estimación</a>
+  </div>
+
+  <section class="hero-card">
+    <div class="hero-copy">
+      <span class="hero-kicker"><span class="pulse"></span> CONTROL INTELIGENTE DE OBRA</span>
+      <h2>De las medidas a las decisiones,<br><em>sin perder el detalle.</em></h2>
+      <p>Registra cada actividad, estima sus materiales y compara el cálculo con el consumo real.</p>
+      <a href="{% url 'core:project_new' %}" class="button button-light">Crear una obra <svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <figure class="hero-photo">
+      <img src="{% static 'core/construccion.jpg' %}" width="618" height="323"
+        alt="Interior en obra con estructura metálica para paredes y cielo raso" fetchpriority="high">
+    </figure>
+  </section>
+
+  <section class="stats-grid" aria-label="Indicadores">
+    <a class="stat-card" href="{% url 'core:project_list' %}"><span class="stat-icon mint"><svg><use href="#i-building"/></svg></span><span class="stat-label">Obras activas</span><strong>{{ project_count }}</strong><span class="stat-foot">Ver todas las obras <svg><use href="#i-arrow"/></svg></span></a>
+    <a class="stat-card" href="{% url 'core:project_list' %}"><span class="stat-icon sand"><svg><use href="#i-grid"/></svg></span><span class="stat-label">Espacios registrados</span><strong>{{ space_count }}</strong><span class="stat-foot">Áreas de trabajo <svg><use href="#i-arrow"/></svg></span></a>
+    <a class="stat-card" href="{% url 'core:estimate_list' %}"><span class="stat-icon lavender"><svg><use href="#i-clipboard"/></svg></span><span class="stat-label">Estimaciones</span><strong>{{ estimate_count }}</strong><span class="stat-foot">Ver seguimiento <svg><use href="#i-arrow"/></svg></span></a>
+    <a class="stat-card" href="{% url 'core:report' %}"><span class="stat-icon coral"><svg><use href="#i-chart"/></svg></span><span class="stat-label">Materiales excedidos</span><strong>{{ over_count }}</strong><span class="stat-foot">En actividades terminadas <svg><use href="#i-arrow"/></svg></span></a>
+  </section>
+
+  <div class="dashboard-grid">
+    <section class="card table-card">
+      <div class="card-heading"><div><h2>Actividad reciente</h2><p>Últimas estimaciones registradas</p></div><a class="text-link" href="{% url 'core:estimate_list' %}">Ver todas <svg><use href="#i-chevron"/></svg></a></div>
+      {% if recent %}<div class="table-wrap"><table><thead><tr><th>Actividad</th><th>Espacio</th><th>Estado</th><th></th></tr></thead><tbody>
+        {% for item in recent %}<tr><td><a class="table-strong" href="{% url 'core:estimate_detail' item.pk %}">{{ item.activity.name }}</a><small>{{ item.space.project.name }}</small></td><td>{{ item.space.name }}<small>{{ item.surface.name }}</small></td><td><span class="badge badge-{{ item.status }}">{{ item.get_status_display }}</span></td><td><a class="icon-link" href="{% url 'core:estimate_detail' item.pk %}" aria-label="Ver estimación"><svg><use href="#i-chevron"/></svg></a></td></tr>{% endfor %}
+      </tbody></table></div>{% else %}<div class="empty-inline"><div class="empty-icon"><svg><use href="#i-clipboard"/></svg></div><h3>Aún no hay estimaciones</h3><p>Crea una obra y un espacio para comenzar a calcular materiales.</p><a class="button button-secondary" href="{% url 'core:project_new' %}">Crear primera obra</a></div>{% endif %}
+    </section>
+    <section class="card projects-card">
+      <div class="card-heading"><div><h2>Obras recientes</h2><p>Tus frentes de trabajo</p></div></div>
+      {% if projects %}<div class="project-mini-list">{% for project in projects %}<a href="{% url 'core:project_detail' project.pk %}" class="project-mini"><span class="project-mini-icon"><svg><use href="#i-building"/></svg></span><span><strong>{{ project.name }}</strong><small>{{ project.location|default:'Ubicación no especificada' }} · {{ project.space_count }} espacio{{ project.space_count|pluralize }}</small></span><svg class="chevron"><use href="#i-chevron"/></svg></a>{% endfor %}</div>{% else %}<div class="empty-inline slim"><p>Las obras que crees aparecerán aquí.</p><a class="text-link" href="{% url 'core:project_new' %}">Crear obra <svg><use href="#i-arrow"/></svg></a></div>{% endif %}
+    </section>
+  </div>
+{% endblock %}

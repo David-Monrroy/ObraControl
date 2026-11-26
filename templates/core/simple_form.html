@@ -1,0 +1,22 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+  <div class="page-heading compact">
+    <div><div class="eyebrow">{{ eyebrow }}</div><h1>{{ title }}</h1><p>{{ description }}</p></div>
+  </div>
+  <div class="form-layout">
+    <form method="post" class="card form-card" {% if form_kind == 'activity' %}data-activity-form{% endif %}>
+      {% csrf_token %}
+      <div class="section-heading"><span class="step-number">01</span><div><h2>Información principal</h2><p>Completa los campos y guarda el registro.</p></div></div>
+      <div class="form-grid">{% include 'core/_fields.html' %}</div>
+      {% if form_kind == 'activity' %}<datalist id="unit-suggestions"><option value="m²"><option value="m"><option value="m³"><option value="und"><option value="kg"><option value="L"><option value="jornada"></datalist>{% endif %}
+      <div class="form-actions"><a href="{{ cancel_url }}" class="button button-ghost">Cancelar</a><button type="submit" class="button button-primary">Guardar <svg><use href="#i-arrow"/></svg></button></div>
+    </form>
+    <aside class="help-panel">
+      <div class="help-icon"><svg><use href="#i-ruler"/></svg></div>
+      <h3>Información clara, cálculos confiables</h3>
+      <p>Usa las mismas unidades que empleas en obra. Podrás revisar y ajustar los datos antes de registrar consumos.</p>
+    </aside>
+  </div>
+  {% if delete_url %}<div class="danger-link-row form-danger"><a class="button button-delete" href="{{ delete_url }}" data-delete-confirm><svg aria-hidden="true"><use href="#i-trash"/></svg>Eliminar este registro</a></div>{% endif %}
+{% endblock %}

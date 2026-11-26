@@ -1,0 +1,51 @@
+{% extends 'core/base.html' %}
+{% load quantities %}
+{% block title %}{{ space.name }}{% endblock %}
+{% block content %}
+  <div class="breadcrumbs"><a href="{% url 'core:project_list' %}">Obras</a><svg><use href="#i-chevron"/></svg><a href="{% url 'core:project_detail' space.project.pk %}">{{ space.project.name }}</a><svg><use href="#i-chevron"/></svg><span>{{ space.name }}</span></div>
+  <div class="page-heading"><div><div class="eyebrow">ESPACIO · {{ space.project.name }}</div><h1>{{ space.name }}</h1><p>{{ space.level|default:'Sin bloque o nivel' }}{% if space.notes %} · {{ space.notes }}{% endif %}</p></div><div class="heading-actions">{% include 'core/_delete_button.html' with delete_kind='espacio' delete_pk=space.pk delete_label=space.name delete_text='Eliminar espacio' %}<a href="{% url 'core:space_edit' space.pk %}" class="button button-secondary">Editar espacio</a><a href="{% url 'core:surface_new' space.pk %}" class="button button-primary"><svg><use href="#i-plus"/></svg>Agregar superficie</a></div></div>
+
+  <section class="space-overview card" hidden data-space-quantity-summary>
+    <div><span class="eyebrow">CANTIDAD FINAL DEL ESPACIO</span><h2>La suma por tipo de superficie</h2><p>Incluye cada medición una sola vez, con sus descuentos. Los tipos de superficie y las unidades se muestran por separado.</p></div>
+    <div class="space-totals">{% include 'core/_space_totals.html' %}</div>
+  </section>
+  {% if pending_count %}<div class="note-banner">Hay mediciones anteriores que necesitan revisión. Sus estimaciones se conservan, pero esas superficies no se incluyen en el total hasta que revises y guardes sus medidas.</div>{% endif %}
+
+  <div class="section-title-row"><div><h2>Superficies y elementos</h2><p>Revisa las cantidades de cada superficie y despliega sus estimaciones cuando las necesites.</p></div>{% if can_estimate %}<a href="{% url 'core:estimate_new' %}?space={{ space.pk }}" class="button button-secondary">Crear estimación <svg><use href="#i-arrow"/></svg></a>{% endif %}</div>
+  <div class="surface-list surface-list-compact">
+  {% for surface in surfaces %}
+    {% with surface_estimates=surface.estimates.all %}
+    <article class="card surface-card" data-surface-card>
+      <div class="surface-card-heading"><div><span class="mini-label">{{ surface.get_surface_type_display }} · {{ surface.get_measurement_method_display }}</span><h2>{{ surface.name }}</h2></div><div class="heading-actions">{% include 'core/_delete_button.html' with delete_kind='superficie' delete_pk=surface.pk delete_label=surface.name small=True %}<a href="{% url 'core:surface_edit' surface.pk %}" class="button button-small button-secondary">Editar medidas</a>{% if not surface.needs_measurement_review and surface.surface_type != 'floor' %}<a href="{% url 'core:estimate_new' %}?surface={{ surface.pk }}" class="button button-small button-primary">Estimar</a>{% endif %}</div></div>
+      {% if surface.needs_measurement_review %}<div class="note-banner">Medición anterior pendiente de revisión. <a href="{% url 'core:surface_edit' surface.pk %}" class="text-link">Revisar medidas</a></div>
+      {% else %}<div class="surface-values"><div><span>Total</span><strong>{{ surface.gross_quantity|measure }} {{ surface.quantity_unit }}</strong></div><div><span>Descuentos</span><strong>{% if surface.quantity_unit == 'm²' %}{{ surface.deducted_quantity|measure }} m²{% else %}No aplica{% endif %}</strong></div><div class="surface-net"><span>Cantidad final individual</span><strong data-surface-net>{{ surface.net_quantity|measure }} {{ surface.quantity_unit }}</strong></div></div>{% endif %}
+      <div class="surface-measurement-details surface-measurement-strip"><div class="dimension-list">{% if surface.length %}<span>Largo: <strong>{{ surface.length|measure }} m</strong></span>{% endif %}{% if surface.width %}<span>Ancho: <strong>{{ surface.width|measure }} m</strong></span>{% endif %}{% if surface.height %}<span>Alto: <strong>{{ surface.height|measure }} m</strong></span>{% endif %}{% if surface.direct_quantity %}<span>Cantidad medida: <strong>{{ surface.direct_quantity|measure }} {{ surface.quantity_unit }}</strong></span>{% endif %}</div>{% if surface.notes %}<p class="surface-note">{{ surface.notes }}</p>{% endif %}{% if surface.deductions.all %}<div class="surface-deduction-list"><span class="surface-deduction-label">Áreas descontadas</span>{% for deduction in surface.deductions.all %}<span class="surface-deduction-chip"><strong>{{ deduction.name }}</strong><span>{{ deduction.width|measure }} × {{ deduction.height|measure }} m</span><strong>{{ deduction.area|measure }} m²</strong></span>{% endfor %}</div>{% endif %}</div>
+
+      {% if surface.floor_layout == 'two' %}{% include 'core/_floor_parts.html' with parts=surface.floor_parts only %}{% endif %}
+      {% if surface.surface_type != 'floor' or surface_estimates %}
+      <details class="surface-estimates-disclosure" data-surface-estimates>
+      <summary class="surface-estimates-toggle"><span>Ver estimaciones individuales</span><span class="count-pill" aria-label="{{ surface_estimates|length }} estimaciones">{{ surface_estimates|length }}</span><svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <div class="surface-estimates"><h3>{% if surface.surface_type == 'floor' %}Registros anteriores{% else %}Estimaciones individuales{% endif %}</h3>
+      {% for estimate in surface_estimates %}
+        <div class="surface-estimate"><div class="surface-estimate-title"><a href="{% url 'core:estimate_detail' estimate.pk %}" class="table-strong">{{ estimate.activity.name }}</a><span>{{ estimate.measured_quantity|measure }} {{ estimate.quantity_unit }}</span><span class="badge badge-{{ estimate.status }}">{{ estimate.get_status_display }}</span><a href="{% url 'core:estimate_detail' estimate.pk %}" class="text-link">Ver detalle <svg><use href="#i-chevron"/></svg></a></div>
+          {% if estimate.materials.all %}<div class="table-wrap"><table><thead><tr><th>Material</th><th>Estimado · adicional incluido</th><th>Utilizado</th><th>Diferencia final</th></tr></thead><tbody>
+            {% for line in estimate.materials.all %}{% for row in line.comparison_rows %}<tr><td>{{ row.name }}</td><td>{{ row.estimated|material_quantity:row.unit }} {{ row.unit }}{% include 'core/_paint_equivalents.html' with equivalents=line.paint_equivalents only %}</td><td>{{ row.actual|material_quantity:row.unit }} {{ row.unit }}</td><td>{% if estimate.status == 'completed' %}{{ row.difference|material_quantity:row.unit }} {{ row.unit }}{% else %}Pendiente de cierre{% endif %}</td></tr>{% endfor %}{% endfor %}
+          </tbody></table></div>{% elif estimate.calculation_kind == 'scraping' %}<p class="inline-hint">Raspado: {{ estimate.work_breakdown.base|measure }} m² + {{ estimate.work_breakdown.waste|measure }} m² de adicional = {{ estimate.work_breakdown.total|measure }} m² de previsión de trabajo.</p>{% else %}<p class="inline-hint">Agrega materiales desde el detalle de esta estimación.</p>{% endif %}
+        </div>
+      {% empty %}<p class="inline-hint">Aún no hay estimaciones para esta superficie.</p>{% endfor %}
+      </div>
+      </details>
+      {% endif %}
+    </article>
+    {% endwith %}
+  {% empty %}<div class="empty-state card"><div class="empty-icon"><svg><use href="#i-ruler"/></svg></div><h2>Agrega la primera superficie</h2><p>Dentro de este espacio puedes reunir paredes, pisos y otros elementos. Tú eliges sus nombres.</p><a href="{% url 'core:surface_new' space.pk %}" class="button button-primary">Agregar superficie</a></div>{% endfor %}
+  </div>
+  {% if surfaces %}<a href="{% url 'core:surface_new' space.pk %}" class="add-surface-row"><svg><use href="#i-plus"/></svg>Agregar otra superficie o elemento</a>{% endif %}
+
+  {% if can_estimate or material_totals %}
+  <section class="card table-card section-gap" hidden data-space-material-summary><div class="card-heading"><div><h2>Estimación total del espacio</h2><p>Suma de las estimaciones individuales, agrupada por material. Puede incluir varias actividades sobre una misma superficie.</p></div></div>
+    {% if material_totals %}<div class="table-wrap"><table><thead><tr><th>Material</th><th>Estimaciones</th><th>Total estimado</th><th>Total utilizado</th><th>Diferencia final</th></tr></thead><tbody>{% for total in material_totals %}<tr><td class="table-strong">{{ total.name }}</td><td>{{ total.count }}</td><td data-total-material>{{ total.estimated|material_quantity:total.unit }} {{ total.unit }}{% if total.is_plaster %}{% for p in total.plaster_totals %}{% include "core/_plaster_result.html" %}{% endfor %}{% elif total.finishing %}<small class="purchase-summary">Base: {{ total.base|material_quantity:total.unit }} · Adicional: {{ total.waste|material_quantity:total.unit }} {{ total.unit }}</small>{% for purchase in total.purchases %}<small class="purchase-summary">Equivalencia total: {{ purchase.count|result_quantity }} {{ purchase.label }} de {{ purchase.size|entered }} {{ total.unit }}</small>{% endfor %}{% endif %}{% include "core/_paint_equivalents.html" with equivalents=total.paint_equivalents only %}</td><td>{{ total.actual|material_quantity:total.unit }} {{ total.unit }}</td><td>{% if total.all_completed %}{{ total.difference|material_quantity:total.unit }} {{ total.unit }}{% else %}<span class="muted">Hay actividades en curso</span>{% endif %}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-inline slim"><p>Cuando registres estimaciones, aquí verás los totales de materiales de este espacio.</p></div>{% endif %}
+  </section>
+  {% endif %}
+{% if scraping_total %}<section class="card finishing-work-total"><h3>Trabajo total de raspado del espacio</h3><p>{{ scraping_total|measure }} m² de base + {{ scraping_extra|measure }} m² de adicional (5 %) = <strong>{{ scraping_final|measure }} m² de previsión de trabajo</strong>.</p></section>{% endif %}
+{% endblock %}

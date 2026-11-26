@@ -1,0 +1,68 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+  <div class="breadcrumbs"><a href="{% url 'core:project_detail' space.project.pk %}">{{ space.project.name }}</a><svg><use href="#i-chevron"/></svg><a href="{{ cancel_url }}">{{ space.name }}</a><svg><use href="#i-chevron"/></svg><span>Medición</span></div>
+  <div class="page-heading compact"><div><div class="eyebrow">{{ space.name }}</div><h1>{{ title }}</h1><p>Agrega una pared, un piso o un cielo raso. Cada superficie tendrá sus medidas, descuentos y estimaciones.</p></div></div>
+  {% if surface.needs_measurement_review %}<div class="note-banner">Esta medición proviene del formulario anterior. Revisa el tipo de medición y guarda sus datos antes de usarla en nuevas estimaciones. Los cálculos anteriores se conservan.</div>{% endif %}
+  <div class="form-layout estimate-layout">
+    <form method="post" class="card form-card" data-space-form>
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+      <div class="section-heading"><span class="step-number">01</span><div><h2>Identifica la superficie</h2><p>Escribe un nombre libre para reconocerla dentro de {{ space.name }}.</p></div></div>
+      <div class="form-grid two-col">
+        {% include 'core/_field.html' with field=form.name %}
+        {% include 'core/_field.html' with field=form.surface_type %}
+      </div>
+      <p class="inline-hint">El tipo permite mostrar las actividades adecuadas al estimar. El nombre y las medidas siguen siendo propios de esta superficie.</p>
+      <div class="section-heading bordered"><span class="step-number">02</span><div><h2>Medidas de esta superficie</h2><p>Elige qué vas a medir y completa las dimensiones necesarias.</p></div></div>
+      <div class="form-grid">
+        {% include 'core/_field.html' with field=form.measurement_method %}
+      </div>
+      <div class="form-grid" data-floor-layout-group hidden>{% include 'core/_field.html' with field=form.floor_layout %}</div>
+      <h3 class="mini-label" data-floor-first-heading hidden>Parte 1</h3>
+      <div class="form-grid three-col measurement-fields">
+        {% include 'core/_field.html' with field=form.width group='width' %}
+        {% include 'core/_field.html' with field=form.height group='height' %}
+        {% include 'core/_field.html' with field=form.length group='length' %}
+        {% include 'core/_field.html' with field=form.direct_quantity group='direct_quantity' %}
+        {% include 'core/_field.html' with field=form.quantity_unit group='quantity_unit' %}
+      </div>
+      <div data-floor-second-fields hidden>
+        <h3 class="mini-label">Parte 2</h3>
+        <div class="form-grid two-col measurement-fields">
+          {% include 'core/_field.html' with field=form.width_second group='width_second' %}
+          {% include 'core/_field.html' with field=form.length_second group='length_second' %}
+        </div>
+        <p class="inline-hint">Cada parte debe cubrir una zona distinta del mismo piso. Las dos partes pueden tener medidas diferentes.</p>
+        <p class="inline-hint" data-floor-part-areas aria-live="polite"></p>
+      </div>
+      <p class="inline-hint" id="space-measurement-help">Para una superficie rectangular, ingresa el ancho y el alto en metros.</p>
+      <section class="deductions-section" data-deductions-section>
+        <div class="section-heading bordered"><span class="step-number">03</span><div><h2>Áreas a descontar <span class="optional-label">Opcional</span></h2><p>Agrega las partes que no vas a intervenir, con sus nombres y medidas.</p></div></div>
+        {{ formset.management_form }}
+        {% if formset.non_form_errors %}<div class="form-errors">{{ formset.non_form_errors }}</div>{% endif %}
+        <p class="inline-hint deduction-type-warning" data-deduction-type-warning hidden>Los descuentos son áreas en m². Elimina los descuentos existentes para utilizar este tipo de medición.</p>
+        <div data-deduction-list>{% for deduction in formset %}{% include 'core/_deduction_row.html' %}{% endfor %}</div>
+        <p class="deduction-empty" data-deduction-empty>No has agregado áreas a descontar. Si se interviene toda la superficie, puedes dejar esta sección vacía.</p>
+        <button type="button" class="button button-secondary button-small" data-add-deduction><svg><use href="#i-plus"/></svg>Agregar área a descontar</button>
+        <template id="deduction-empty-form">{% include 'core/_deduction_row.html' with deduction=formset.empty_form %}</template>
+      </section>
+      <div class="section-heading bordered"><div><h2>Observaciones</h2><p>Agrega cualquier detalle útil para el trabajo.</p></div></div>
+      {% include 'core/_field.html' with field=form.notes %}
+      {% if active_count or completed_count %}
+      <div class="measurement-warning">
+        <strong>Esta superficie tiene estimaciones registradas.</strong>
+        {% if active_count %}<p>Si cambias la cantidad final, se recalcularán {{ active_count }} estimaciones en curso y sus materiales. Los consumos registrados se conservan.</p><label class="checkbox-label">{{ form.confirm_recalculation }}<span>{{ form.confirm_recalculation.label }}</span></label>{% for error in form.confirm_recalculation.errors %}<small class="field-error">{{ error }}</small>{% endfor %}{% endif %}
+        {% if completed_count %}<p>Las {{ completed_count }} estimaciones terminadas conservarán su cálculo guardado para proteger el historial.</p>{% endif %}
+      </div>
+      {% endif %}
+      <div class="form-actions surface-form-actions"><a href="{{ cancel_url }}" class="button button-ghost">Volver al espacio</a><button type="submit" name="save_action" value="add_another" class="button button-secondary">Guardar y agregar otra</button><button type="submit" name="save_action" value="done" class="button button-primary">Guardar <svg><use href="#i-check"/></svg></button></div>
+    </form>
+    <aside class="preview-column">
+      <div class="preview-card" aria-live="polite"><span class="preview-kicker">CÁLCULO INDIVIDUAL</span><h3>Medición de la superficie</h3><div class="preview-line"><span>Total</span><strong data-space-gross>—</strong></div><div class="preview-line" data-space-deducted-line><span>Descuentos</span><strong data-space-deducted>0 m²</strong></div><div class="preview-rule"></div><div class="preview-line"><span>Cantidad final</span><strong data-space-net>—</strong></div><p data-space-formula>Completa las medidas para calcular.</p></div>
+      <div class="help-panel small"><h3>Continúa con la siguiente</h3><p>Usa “Guardar y agregar otra” para registrar otra superficie. Dentro del espacio verás cada medición y la suma por unidad.</p></div>
+    </aside>
+  </div>
+  {% if delete_url %}<div class="danger-link-row form-danger"><a class="button button-delete" href="{{ delete_url }}" data-delete-confirm><svg aria-hidden="true"><use href="#i-trash"/></svg>Eliminar superficie</a></div>{% endif %}
+  <div class="mobile-preview" aria-live="polite"><span><small>TOTAL</small><strong data-mobile-space-gross>—</strong></span><span><small>CANTIDAD FINAL</small><strong data-mobile-space-net>—</strong></span></div>
+{% endblock %}

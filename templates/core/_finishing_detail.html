@@ -1,0 +1,24 @@
+{% load quantities %}
+{% if estimate.is_finishing %}
+<section class="card finishing-detail">
+  <h2>Datos de esta actividad</h2>
+  {% if estimate.calculation_kind == 'plaster' %}
+    <p class="inline-hint">Dosificación {{ estimate.calculation_parameters.dosage }}. Las dos cantidades incluyen el 5 % de desperdicio y se comparan con sus consumos por separado, sin redondear a enteros.</p>
+  {% else %}<p class="inline-hint">{{ estimate.finishing_rule.note }}</p>{% endif %}
+  {% if estimate.calculation_kind == 'vinyl' %}
+    {% include 'core/_floor_parts.html' with parts=estimate.calculation_parameters.floor_parts only %}
+  {% elif estimate.calculation_kind == 'scraping' %}
+    <p>{% if estimate.calculation_parameters.scope == 'partial' %}Zonas parciales de {{ estimate.surface.name }}:{% else %}Pared completa: {{ estimate.surface.name }}.{% endif %}</p>
+    {% for zone in estimate.calculation_parameters.zones %}<p>{{ zone.name }}: {{ zone.width|entered }} × {{ zone.height|entered }} m</p>{% endfor %}
+    {% with b=estimate.work_breakdown %}<div class="surface-values"><div><span>Área a raspar</span><strong>{{ b.base|measure }} m²</strong></div><div><span>Adicional 5 %</span><strong>{{ b.waste|measure }} m²</strong></div><div><span>Previsión total de trabajo</span><strong>{{ b.total|measure }} m²</strong></div></div>{% endwith %}
+  {% elif estimate.calculation_kind == 'plaster' %}
+    <p>{% if estimate.calculation_parameters.scope == 'partial' %}Áreas parciales:{% else %}Pared completa: {{ estimate.surface.name }}.{% endif %}</p>
+    {% for zone in estimate.calculation_parameters.zones %}<p>{{ zone.name }}: {{ zone.width|entered }} × {{ zone.height|entered }} m</p>{% endfor %}
+  {% elif estimate.calculation_kind == 'baseboard' %}
+    <p>Longitud de la pared: <strong>{{ estimate.calculation_parameters.length|measure }} m</strong>.</p>
+    {% for opening in estimate.calculation_parameters.openings %}<p>Tramo sin zócalo: {{ opening.name }} — {{ opening.width|entered }} m</p>{% endfor %}
+    {% if estimate.calculation_parameters.variant %}<p>Tipo o referencia: {{ estimate.calculation_parameters.variant }}</p>{% endif %}
+  {% endif %}
+  {% if estimate.calculation_kind != 'vinyl' and estimate.calculation_kind != 'drywall' %}<p class="inline-hint">El adicional se suma a la estimación; las dimensiones registradas de la pared se conservan.</p>{% endif %}
+</section>
+{% endif %}

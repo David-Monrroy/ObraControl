@@ -1,0 +1,5 @@
+{% load quantities %}
+{% if p %}<div class="plaster-result" data-plaster-result>
+  <div class="preview-line"><span>Cemento con desperdicio (5 %)</span><strong>{{ p.sacks|result_quantity }} bultos</strong></div>
+  <div class="preview-line"><span>Arena en latas (5 % incluido)</span><strong>{{ p.cans|result_quantity }} latas</strong></div>
+</div>{% endif %}

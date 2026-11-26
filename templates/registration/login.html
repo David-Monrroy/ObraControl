@@ -1,0 +1,31 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#34261f">
+  <title>Ingresar · ObraControl</title>
+  <link rel="icon" href="{% static 'core/favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'core/login.css' %}">
+</head>
+<body>
+  <main class="login-card">
+    <div class="brand-name">ObraControl</div>
+    <p class="eyebrow">GESTIÓN DE CANTIDADES Y MATERIALES</p>
+    <h1>Ingresa a tu espacio de trabajo</h1>
+    <p class="intro">Accede a tus obras, superficies, estimaciones y reportes.</p>
+    {% if form.errors %}<div class="login-error" role="alert">Revisa tu usuario y contraseña e inténtalo nuevamente.</div>{% endif %}
+    <form method="post">
+      {% csrf_token %}
+      <label for="id_username">Usuario</label>
+      <input id="id_username" name="username" type="text" autocomplete="username" autofocus required maxlength="150" value="{{ form.username.value|default_if_none:'' }}">
+      <label for="id_password">Contraseña</label>
+      <input id="id_password" name="password" type="password" autocomplete="current-password" required>
+      <input type="hidden" name="next" value="{{ next }}">
+      <button type="submit">Ingresar</button>
+    </form>
+    <p class="privacy-note">Espacio privado · Acceso autorizado</p>
+  </main>
+</body>
+</html>

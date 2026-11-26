@@ -1,0 +1,12 @@
+.venv
+.git
+.railway
+**/__pycache__
+**/*.pyc
+.env
+.env.*
+db.sqlite3
+backups
+docs
+staticfiles
+data
